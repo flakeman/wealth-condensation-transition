@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+
+\title{Wealth Condensation Phase Transition: A Cross-Domain Formalization in Lean 4}
+\author{Vladimir Kulanov}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an original cross-domain formalization in Lean 4 (\texttt{v4.36.0}) modeling macroeconomic wealth condensation as a phase transition analogous to Bose--Einstein condensation and Thermodynamic Uncertainty Relations (TUR). We prove the exact phase dichotomy between the subcritical middle-class regime ($\kappa W \le \tau N$) and the supercritical condensation regime ($\kappa W > \tau N$), as well as stability monotonicity under redistribution. The formalization adheres to a strict zero-\texttt{sorry} policy and requires zero external axioms.
+\end{abstract}
+
+\section{Introduction and Cross-Domain Motivation}
+Classical macroeconomic models often treat wealth inequality as a smooth empirical distribution (such as the Pareto power law) without structural phase boundaries. However, drawing an isomorphism from quantum statistical mechanics (Bose--Einstein condensation) and non-equilibrium thermodynamics (Thermodynamic Uncertainty Relations, TUR), we observe that capital accumulation behaves as a competing-rate system:
+\begin{itemize}
+    \item \textbf{Accumulation Pressure ($\kappa W$):} driven by total wealth $W$ and compounding/preferential-attachment intensity $\kappa$.
+    \item \textbf{Exchange / Redistribution Capacity ($\tau N$):} driven by agent count $N$ and effective redistribution/dissipation rate $\tau$.
+\end{itemize}
+When accumulation pressure exceeds redistribution capacity, the system undergoes a sharp phase transition into macroscopic wealth condensation, analogous to particles collapsing into the ground state.
+
+\section{Formalization Architecture in Lean 4}
+In \texttt{WealthCondensation/Proof.lean}, we define the two regimes over $\mathbb{N}$:
+\begin{definition}[Phase Regimes]
+$\mathrm{IsSubcritical}(\kappa, W, \tau, N) :\equiv (\kappa W \le \tau N)$, and $\mathrm{IsCondensation}(\kappa, W, \tau, N) :\equiv (\kappa W > \tau N)$.
+\end{definition}
+We prove two core structural invariants:
+\begin{theorem}[Phase Dichotomy]
+Every macroeconomic state $(\kappa, W, \tau, N)$ satisfies either $\mathrm{IsSubcritical}$ or $\mathrm{IsCondensation}$.
+\end{theorem}
+\begin{theorem}[Redistribution Stability Monotonicity]
+If a system is subcritical under rate $\tau$, then any increase $\tau' \ge \tau$ preserves subcritical stability.
+\end{theorem}
+
+\section{Verification and Reproducibility}
+The project builds cleanly via \texttt{lake build} on \texttt{leanprover/lean4:v4.36.0} with zero \texttt{sorry} steps and minimal core axioms (\texttt{propext}, \texttt{Quot.sound}).
+
+\begin{thebibliography}{9}
+\bibitem{bouchaud2000} J.-P. Bouchaud and M. M\'ezard, \textit{Wealth condensation in a simple model of economy}, Physica A 282 (2000) 536--545.
+\bibitem{barato2015} A. C. Barato and U. Seifert, \textit{Thermodynamic Uncertainty Relation for Biomolecular Processes}, Phys. Rev. Lett. 114 (2015) 158101.
+\end{thebibliography}
+
+\end{document}
