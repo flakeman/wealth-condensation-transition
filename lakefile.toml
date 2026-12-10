@@ -1,0 +1,9 @@
+name = "wealth-condensation-transition"
+version = "0.1.0"
+defaultTargets = ["WealthCondensation", "Challenge"]
+
+[[lean_lib]]
+name = "WealthCondensation"
+
+[[lean_lib]]
+name = "Challenge"
